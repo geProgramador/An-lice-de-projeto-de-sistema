@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafico</title>
+</head>
+<body>
+    <input type="number">
+    <h3></h3>
+    <h1></h1>
+    <button>Calcular</button>
+    <script>
+        let resultado = document.querySelector('h1');
+        let input = document.querySelector('input');
+        let button = document.querySelector('button'); 
+        let h3 = document.querySelector('h3');
+        let array = [];
+        input.addEventListener('change', function(){
+        array.push(Number(this.value));
+        this.value = '';
+        })
+        button.addEventListener('click', function(){
+            array.sort((a, b) => a-b);
+            h3.textContent = array.join(',')
+            if(array.length % 2 == 0){
+                resultado.textContent = 'Mediana é ' + (array[(array.length/2)] + array[(array.length/2) - 1]) / 2
+            } else {
+                array.push(0);
+                resultado.textContent = 'Mediana é ' + (array[(array.length/2)] -1)
+                array.pop()
+            }
+        })
+    </script>
+    
+</body>
+</html>

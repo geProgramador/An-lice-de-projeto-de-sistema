@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questao enem canteiro</title>
+</head>
+<body>
+   <h3>Maior lado do canteiro 1</h3>
+   <input type="number" id="canteiro1">
+   <h3>Maior lado do canteiro 2</h3>
+   <input type="number" id="canteiro2">
+   <button>Calcular</button>
+   <H1></H1>
+   <script>
+       let canteiro1 =document.querySelector('#canteiro1')
+       let canteiro2 =document.querySelector('#canteiro2')
+       let resultado =document.querySelector('h1')
+       let button =document.querySelector('button');
+       button.addEventListener('click', function(){
+           console.log(Number(canteiro1.value))
+           resultado.textContent = 'A diferença entre as áreas é ' +
+           ((Number(canteiro1.value) * (Number(canteiro1.value) * 0.8)) -
+           (Number(canteiro2.value) * (Number(canteiro2.value) * 0.8)))
+       })
+   </script>
+</body>
+</html>

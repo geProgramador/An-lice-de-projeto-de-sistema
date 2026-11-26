@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blocos</title>
+</head>
+<body>
+    <h3>Massa do primeiro bloco(kg)</h3>
+    <input type="number" id="bloco1">
+    <h3>Massa do segundo bloco(kg)</h3>
+    <input type="number" id="bloco2">
+     <h3>Força que puxa os dois blocos(N)</h3>
+    <input type="number" id="força">
+    <br><br>
+    <button>Calcular</button>
+    <h1></h1>
+    <script>
+        let bloco1 = document.querySelector('#bloco1');
+        let bloco2 = document.querySelector('#bloco2');
+        let força = document.querySelector('#força');
+        let resultado = document.querySelector('h1');
+        let button = document.querySelector('button');
+        button.addEventListener('click', function(){
+            let aceleracao = Number(força.value)/(Number(bloco1.value)+Number(bloco2.value));
+            resultado.textContent = 'a força que puxa o primeiro bloco é '+
+            Number(aceleracao) * Number(bloco1.value) + 'N';
+        })
+    </script>
+    
+        
+
+</body>
+</html>
